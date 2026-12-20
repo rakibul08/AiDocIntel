@@ -18,7 +18,7 @@ function page() {
         <div className="border border-[#E5E7EB] flex w-full sm:w-auto gap-1.5 p-1 rounded-full bg-[#F1F5F9] self-start sm:self-auto">
           <Button
             className="flex-1 sm:flex-none py-1.5 px-3.5 text-sm font-bold bg-[#FFFFFF] text-[#111827] rounded-full shadow-sm"
-            text="Last 24 Hours"
+            text="Last 7 Days"
           />
           <Button
             className="flex-1 sm:flex-none py-1.5 px-3.5 text-sm font-bold text-[#6B7280] hover:text-[#111827] rounded-full hover:bg-white/60"

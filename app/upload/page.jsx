@@ -1,161 +1,127 @@
- "use client" 
+"use client"
 import Upload from "../component/Upload"
 import Heading from '../component/Heading'
 import Button from "../component/Button"
 import Count from '../component/Count'
 import CountUpModule from 'react-countup';
 import { liveData } from "../damydata/liveData"
+import { queueRows } from "../damydata/queue"
 import { SquarePen, Trash } from "lucide-react"
 
 
 const page = () => {
   const CountUp = CountUpModule?.default || CountUpModule;
   return (
-    <div className={"p-4  bg-[#d9e4ee] h-[93vh]"}>
-    <Heading className={"text-[#111827] text-3xl py-5 font-bold"} text={"Upload & Batch Processing Queue"} as={"h1"}/>
-      <Upload/>
-<div className=" mt-4 flex justify-center">
-  <Button className={"border border-[#D1D5DB] ml-4 bg-[#FFFFFF] text-[#374151] rounded  font-normal  py-2 px-5 text-base"} text={"OCR Engine"}/>
-  <Button className={"border border-[#D1D5DB] ml-4 bg-[#FFFFFF] text-[#374151] rounded  font-normal  py-2 px-5 text-base"} text={"Auto-Classify/Verify"}/>
-  <Button className={"border border-[#D1D5DB] ml-4 bg-[#FFFFFF] text-[#374151] rounded  font-normal  py-2 px-5 text-base"} text={"Priority"}/>
-</div>
+    <div className="min-h-[calc(100vh-4rem)] bg-[#d9e4ee] p-4 sm:p-6 space-y-6">
+      <Heading
+        className="text-[#111827] text-2xl sm:text-3xl font-bold tracking-tight"
+        text="Upload & Batch Processing Queue"
+        as="h1"
+      />
 
-<div className=" flex justify-between mt-4 items-center ">
-  <Count active={"Active Job"}  count={<CountUp end={14} />}/>
-  <Count active={"Pages in Queue"}  count={<CountUp end={1642} />}/>
-  <Count active={"Completed Today"}  count={<CountUp end={342} />}/>
-  <Count active={"Failed"} counts={<CountUp end={5} />}/>
- 
-</div>
-<div className="border-2 border-[#E5E7EB] py-2 mt-4 rounded bg-[#FFFFFF]">
-<Heading className={"text-[#111827] text-lg pl-2 py-3 font-bold "} text={"Live Batch Processing Queue"} as={"h1"}/>
+      <Upload />
 
-<div className="bg-[#F9FAFB] py-2">
-  <div className="flex gap-14 p-1">
-    {
-      liveData.map((datas)=>(
-        <ul key={datas.id}>
-          <li className="text-3xl">{datas.label}</li>
-        </ul>
-      ))
-    }
-  </div>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Button
+          className="border border-[#D1D5DB] bg-[#FFFFFF] text-[#374151] rounded-lg font-medium py-2 px-5 text-sm sm:text-base shadow-sm hover:bg-gray-50 hover:border-blue-300"
+          text="OCR Engine"
+        />
+        <Button
+          className="border border-[#D1D5DB] bg-[#FFFFFF] text-[#374151] rounded-lg font-medium py-2 px-5 text-sm sm:text-base shadow-sm hover:bg-gray-50 hover:border-blue-300"
+          text="Auto-Classify/Verify"
+        />
+        <Button
+          className="border border-[#D1D5DB] bg-[#FFFFFF] text-[#374151] rounded-lg font-medium py-2 px-5 text-sm sm:text-base shadow-sm hover:bg-gray-50 hover:border-blue-300"
+          text="Priority"
+        />
+      </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <Count active="Active Job" count={<CountUp end={14} />} />
+        <Count active="Pages in Queue" count={<CountUp end={1642} />} />
+        <Count active="Completed Today" count={<CountUp end={342} />} />
+        <Count active="Failed" counts={<CountUp end={5} />} />
+      </div>
 
-</div>
+      <div className="border border-[#E5E7EB] rounded-xl bg-[#FFFFFF] shadow-sm overflow-hidden transition-shadow duration-200 hover:shadow-md">
+        <div className="px-4 sm:px-5 py-4 border-b border-[#F3F4F6]">
+          <Heading
+            className="text-[#111827] text-base sm:text-lg font-bold"
+            text="Live Batch Processing Queue"
+            as="h2"
+          />
+        </div>
 
-<div className="">
-
- <div className="border-b-2 border-b-[#F3F4F6] ">
-                
-                <div className=" flex gap-35.5 items-center px-2 py-2 ">
-                    <p className="text-sm text-[#111827]">INV-2026-0842.pdf</p>
-                    <p className="text-sm text-[#111827]">77 Pages</p>
-                  <progress className="progress progress-info w-26" value="70" max="100"></progress>
-                   
-                    <p className="text-sm text-[#111827]">Completing</p>
-                    <p className="text-sm text-[#111827]">00:42s</p>
-                     <p className="bg-[#DCFCE7] p-1 rounded text-xs text-[#15803D]"> Complate</p>
-                     <ul className="flex items-center pr-7 gap-8">
-                      <SquarePen />
-                      <Trash />
-                     </ul>
-                </div>
-        
-            </div>
- <div className="border-b-2 border-b-[#F3F4F6] ">
-                
-                <div className=" flex gap-35.5 items-center px-2 py-2 ">
-                    <p className="text-sm text-[#111827]">INV-2026-0843.pdf</p>
-                    <p className="text-sm text-[#111827]">13 Pages</p>
-                  <progress className="progress progress-info w-26" value="40" max="100"></progress>
-                   
-                    <p className="text-sm text-[#111827]">Processing</p>
-                    <p className="text-sm text-[#111827]">
-                      
-                      
-                      
-                      
-                      1:15s</p>
-                     <p className="bg-[#DBEAFE] p-1 rounded text-xs text-[#2563EB]"> Processing</p>
-                     <ul className="flex items-center pr-7 gap-8">
-                      <SquarePen />
-                      <Trash />
-                     </ul>
-                </div>
-        
-            </div>
- <div className="border-b-2 border-b-[#F3F4F6] ">
-                
-                <div className=" flex gap-35.5 items-center px-2 py-2 ">
-                    <p className="text-sm text-[#111827]">INV-2026-0844.pdf</p>
-                    <p className="text-sm text-[#111827]">10 Pages</p>
-                  <progress className="progress progress-info w-26" value="70" max="100"></progress>
-                   
-                    <p className="text-sm text-[#111827]">Completing</p>
-                    <p className="text-sm text-[#111827]">00:42s</p>
-                     <p className="bg-[#DCFCE7] p-1 rounded text-xs text-[#15803D]"> Complate</p>
-                     <ul className="flex items-center pr-7 gap-8">
-                      <SquarePen />
-                      <Trash />
-                     </ul>
-                </div>
-        
-            </div>
- <div className="border-b-2 border-b-[#F3F4F6] ">
-                
-                <div className=" flex gap-35.5 items-center px-2 py-2 ">
-                    <p className="text-sm text-[#111827]">INV-2026-0842.pdf</p>
-                    <p className="text-sm text-[#111827]">7 Pages</p>
-                  <progress className="progress progress-info w-26" value="70" max="100"></progress>
-                   
-                    <p className="text-sm text-[#111827]">Completing</p>
-                    <p className="text-sm text-[#111827]">00:42s</p>
-                     <p className="bg-[#DCFCE7] p-1 rounded text-xs text-[#15803D]"> Complate</p>
-                     <ul className="flex items-center pr-7 gap-8">
-                      <SquarePen />
-                      <Trash />
-                     </ul>
-                </div>
-        
-            </div>
- <div className="border-b-2 border-b-[#F3F4F6] ">
-                
-                <div className=" flex gap-35.5 items-center px-2 py-2 ">
-                    <p className="text-sm text-[#111827]">INV-2026-0842.pdf</p>
-                    <p className="text-sm text-[#111827]">17 Pages</p>
-                  <progress className="progress progress-info w-26" value="70" max="100"></progress>
-                   
-                    <p className="text-sm text-[#111827]">Completing</p>
-                    <p className="text-sm text-[#111827]">00:42s</p>
-                     <p className="bg-[#DCFCE7] p-1 rounded text-xs text-[#15803D]"> Complate</p>
-                     <ul className="flex items-center pr-7 gap-8">
-                      <SquarePen />
-                      <Trash />
-                     </ul>
-                </div>
-        
-            </div>
- <div className="">
-                
-                <div className=" flex gap-35.5 items-center px-2 py-2 ">
-                    <p className="text-sm text-[#111827]">INV-2026-0843.pdf</p>
-                    <p className="text-sm text-[#111827]">13 Pages</p>
-                  <progress className="progress progress-info w-26" value="10" max="100"></progress>
-                   
-                    <p className="text-sm text-[#111827]">Completing</p>
-                    <p className="text-sm text-[#111827]">00:42s</p>
-                     <p className="bg-red-400 p-1 rounded text-xs text-[#FFFFFF]"> Fail</p>
-                     <ul className="flex items-center pr-7 gap-8">
-                      <SquarePen />
-                      <Trash />
-                     </ul>
-                </div>
-        
-            </div>
-
-</div>
-</div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[780px] text-left border-collapse">
+            <thead className="bg-[#F9FAFB] border-b border-[#F3F4F6]">
+              <tr>
+                {liveData.map((datas) => (
+                  <th
+                    key={datas.id}
+                    className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#6B7280] whitespace-nowrap"
+                  >
+                    {datas.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F3F4F6]">
+              {queueRows.map((row) => (
+                <tr
+                  key={row.id}
+                  className="transition-colors duration-150 hover:bg-gray-50/80"
+                >
+                  <td className="px-4 py-3.5 text-sm font-medium text-[#111827] whitespace-nowrap">
+                    {row.file}
+                  </td>
+                  <td className="px-4 py-3.5 text-sm text-[#111827] whitespace-nowrap">
+                    {row.pages}
+                  </td>
+                  <td className="px-4 py-3.5 text-sm text-[#111827] whitespace-nowrap">
+                    {row.stage}
+                  </td>
+                  <td className="px-4 py-3.5 w-36">
+                    <progress
+                      className="progress progress-info w-28"
+                      value={row.progress}
+                      max="100"
+                    />
+                  </td>
+                  <td className="px-4 py-3.5 text-sm text-[#111827] whitespace-nowrap tabular-nums">
+                    {row.elapsed}
+                  </td>
+                  <td className="px-4 py-3.5 whitespace-nowrap">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${row.badgeClass}`}
+                    >
+                      {row.status}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3.5 whitespace-nowrap">
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label={`Edit ${row.file}`}
+                        className="p-1.5 rounded-lg text-gray-600 hover:text-[#2563EB] hover:bg-blue-50 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                      >
+                        <SquarePen className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Delete ${row.file}`}
+                        className="p-1.5 rounded-lg text-gray-600 hover:text-red-600 hover:bg-red-50 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
+                      >
+                        <Trash className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   )
 }

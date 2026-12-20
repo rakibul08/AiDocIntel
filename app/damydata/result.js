@@ -1,0 +1,32 @@
+export const results = [
+  {
+    id: 1,
+    file: "INV-2026-0842.pdf",
+    match: "98% Match",
+    badgeClass: "text-[#15803D] bg-[#DCFCE7]",
+    cardBorder: "border-[#2563EB]",
+    line1: "Freight invoice — Vertex Logistics, Q4 shipment charges",
+    line2: "Amount $13,000.00 · Ledger entry matched",
+    tags: ["Vertex Logistics", "Q4 2026", "$13,500"],
+  },
+  {
+    id: 2,
+    file: "Q4-2026_vendor_receipts.xlsx",
+    match: "94% Match",
+    badgeClass: "text-[#15803D] bg-[#DCFCE7]",
+    cardBorder: "border-[#E5E7EB] hover:border-[#2563EB]",
+    line1: "Row 14: Vertex Logistics freight, Q4 reconciliation",
+    line2: "Amount $13,000.00 · Ledger entry matched",
+    tags: ["Vertex Logistics", "Q4 2026", "$13,500"],
+  },
+  {
+    id: 3,
+    file: "INV-2026-0829.pdf",
+    match: "81% Match",
+    badgeClass: "text-[#B45309] bg-[#FEF3C7]",
+    cardBorder: "border-[#E5E7EB] hover:border-[#2563EB]",
+    line1: "Vertex Logistics — Dec shipment, handling fee",
+    line2: "Total due $10,250.00, net 30 days",
+    tags: ["Vertex Logistics", "Q4 2026", "$13,500"],
+  },
+]

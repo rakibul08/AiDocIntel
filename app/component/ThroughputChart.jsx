@@ -21,29 +21,29 @@ const data = [
 
 export default function ThroughputChart() {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm w-full">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <h2 className="text-lg font-bold text-gray-900">
+    <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-sm w-full h-full flex flex-col transition-shadow duration-200 hover:shadow-md">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+        <h2 className="text-base sm:text-lg font-bold text-gray-900">
           Processing Throughput & Latency
         </h2>
 
-        <div className="flex items-center gap-6 text-sm text-gray-500">
+        <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-500">
           <div className="flex items-center gap-2">
-            <span className="w-3.5 h-2.5 rounded-full bg-[#1D5CE5]"></span>
+            <span className="w-3.5 h-2.5 rounded-full bg-[#1D5CE5]" />
             <span>Processing</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-3.5 h-2.5 rounded-full bg-[#8D96A5]"></span>
+            <span className="w-3.5 h-2.5 rounded-full bg-[#8D96A5]" />
             <span>Latency</span>
           </div>
         </div>
       </div>
 
-      <div className="h-[260px] w-full">
+      <div className="h-[240px] sm:h-[260px] w-full min-w-0">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={data}
-            margin={{ top: 10, right: 15, left: -15, bottom: 0 }}
+            margin={{ top: 10, right: 12, left: -18, bottom: 0 }}
           >
             <defs>
               <linearGradient id="processingFill" x1="0" y1="0" x2="0" y2="1">
@@ -62,7 +62,7 @@ export default function ThroughputChart() {
               dataKey="month"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#94A3B8", fontSize: 13 }}
+              tick={{ fill: "#94A3B8", fontSize: 12 }}
               dy={10}
             />
 
@@ -72,7 +72,7 @@ export default function ThroughputChart() {
               tickFormatter={(value) => (value === 0 ? "0" : `${value / 1000}k`)}
               axisLine={false}
               tickLine={false}
-              tick={{ fill: "#94A3B8", fontSize: 13 }}
+              tick={{ fill: "#94A3B8", fontSize: 12 }}
             />
 
             <Tooltip

@@ -33,19 +33,19 @@ const workersData = [
 
 export default function Table() {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm w-full">
-      <h2 className="text-base font-bold text-gray-900 mb-2">
+    <div className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-sm w-full transition-shadow duration-200 hover:shadow-md">
+      <h2 className="text-base sm:text-lg font-bold text-gray-900 mb-3">
         Pipeline Worker & Queue Health
       </h2>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+      <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+        <table className="w-full min-w-[520px] text-left border-collapse">
           <thead>
-            <tr className="border-b border-gray-100 text-xs font-medium text-gray-400">
-              <th className="pb-2 font-medium">Worker</th>
-              <th className="pb-2 font-medium">Status</th>
-              <th className="pb-2 font-medium">Last Completion</th>
-              <th className="pb-2 font-medium">Health</th>
+            <tr className="border-b border-gray-100 text-xs font-medium text-gray-400 uppercase tracking-wider">
+              <th className="py-2.5 pr-4 font-medium whitespace-nowrap">Worker</th>
+              <th className="py-2.5 px-4 font-medium whitespace-nowrap">Status</th>
+              <th className="py-2.5 px-4 font-medium whitespace-nowrap">Last Completion</th>
+              <th className="py-2.5 pl-4 font-medium whitespace-nowrap">Health</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100 text-sm">
@@ -54,11 +54,14 @@ export default function Table() {
               const isHealthy = item.health === "Healthy";
 
               return (
-                <tr key={item.id} className="hover:bg-gray-50/50 transition">
-                  <td className="py-2 text-gray-800 font-normal">
+                <tr
+                  key={item.id}
+                  className="hover:bg-gray-50/80 transition-colors duration-150"
+                >
+                  <td className="py-3 pr-4 text-gray-800 font-medium whitespace-nowrap">
                     {item.worker}
                   </td>
-                  <td className="py-2">
+                  <td className="py-3 px-4 whitespace-nowrap">
                     <span
                       className={`inline-block px-3 py-0.5 rounded-full text-xs font-medium ${
                         isActive
@@ -69,11 +72,11 @@ export default function Table() {
                       {item.status}
                     </span>
                   </td>
-                  <td className="py-2 text-gray-700">
+                  <td className="py-3 px-4 text-gray-700 whitespace-nowrap">
                     {item.lastCompletion}
                   </td>
                   <td
-                    className={`py-2 font-medium ${
+                    className={`py-3 pl-4 font-medium whitespace-nowrap ${
                       isHealthy ? "text-[#16A34A]" : "text-[#EF4444]"
                     }`}
                   >
